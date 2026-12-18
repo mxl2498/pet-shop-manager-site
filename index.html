@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>宠物店管家 · 宠物门店的收银、开单与客户管理</title>
+  <meta name="description" content="宠物店管家：面向宠物门店的开单收银、预约、洗护工单、商品库存与客户档案管理。电脑端工作台 + 店员手机端，支持扫码开单、小票打印与经营报表。" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 13.5c-2.8 0-4.8 1.9-4.8 3.9 0 1.5 1.2 2.4 2.6 2.4.8 0 1.4-.4 2.2-.4s1.4.4 2.2.4c1.4 0 2.6-.9 2.6-2.4 0-2-2-3.9-4.8-3.9z'/%3E%3Cpath d='M6.4 11.8a1.7 2.2 0 1 0 0-4.4 1.7 2.2 0 0 0 0 4.4z'/%3E%3Cpath d='M10 7.4a1.8 2.3 0 1 0 0-4.6 1.8 2.3 0 0 0 0 4.6z'/%3E%3Cpath d='M14 7.4a1.8 2.3 0 1 0 0-4.6 1.8 2.3 0 0 0 0 4.6z'/%3E%3Cpath d='M17.6 11.8a1.7 2.2 0 1 0 0-4.4 1.7 2.2 0 0 0 0 4.4z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="宠物店管家 首页">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 13.5c-2.8 0-4.8 1.9-4.8 3.9 0 1.5 1.2 2.4 2.6 2.4.8 0 1.4-.4 2.2-.4s1.4.4 2.2.4c1.4 0 2.6-.9 2.6-2.4 0-2-2-3.9-4.8-3.9z"/>
+          <path d="M6.4 11.8a1.7 2.2 0 1 0 0-4.4 1.7 2.2 0 0 0 0 4.4z"/>
+          <path d="M10 7.4a1.8 2.3 0 1 0 0-4.6 1.8 2.3 0 0 0 0 4.6z"/>
+          <path d="M14 7.4a1.8 2.3 0 1 0 0-4.6 1.8 2.3 0 0 0 0 4.6z"/>
+          <path d="M17.6 11.8a1.7 2.2 0 1 0 0-4.4 1.7 2.2 0 0 0 0 4.4z"/>
+        </svg>
+        <span>宠物店管家</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">功能</a>
+        <a href="#screens">界面</a>
+        <a href="#flow">业务闭环</a>
+        <a href="#trust">数据与安全</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="#contact">预约演示</a>
+        <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">宠物门店专用 · 电脑端 + 店员手机端</div>
+          <h1>把开单、收银、预约和客户档案，放进同一套系统</h1>
+          <p class="lead">
+            宠物店管家为单店和小型连锁设计：前台用电脑开单收银、打印小票，店员用手机扫码加购、登记洗护进度，店主随时查看今日收款与待办。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#contact">预约演示</a>
+            <a class="btn btn-ghost btn-lg" href="#screens">查看界面</a>
+          </div>
+          <ul class="hero-points">
+            <li>金额以“分”存储，服务端统一计算价格、库存与余额</li>
+            <li>收款、退款、冲正全程留痕，可按操作人查询</li>
+            <li>断网可先存草稿，恢复网络后自动同步</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <div class="shot shot-desktop">
+            <img src="assets/img/web-01-workbench.jpg" alt="门店电脑端今日工作台界面" loading="eager" />
+          </div>
+          <div class="shot shot-mobile">
+            <img src="assets/img/and-05-emu-workbench.jpg" alt="店员手机端工作台界面" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能 -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>门店日常需要的核心能力</h2>
+          <p>围绕“开单 → 收银 → 履约 → 复购”的真实流程设计，不堆砌用不到的功能。</p>
+        </div>
+        <div class="grid cards">
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-4 2-4-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+            <h3>开单与改版</h3>
+            <p>服务与商品可合并结算；修改即生成新版本，旧版链接自动失效，宠主确认的永远是最新版。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="M2 10h20"/></svg></div>
+            <h3>收银、退款与冲正</h3>
+            <p>支持现金、扫码、转账等方式登记；错账用冲正更正，原流水保留不删除；重复点击不会重复入账。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+            <h3>预约与洗护工单</h3>
+            <p>到店预约可直接转开单；洗护工单按“接宠 → 洗护 → 交货”推进，接宠时可拍照留档。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
+            <h3>商品与库存</h3>
+            <p>按规格管理商品与条码；开单即预留库存，交货才出库，取消自动释放，批次可追溯。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>客户与宠物档案</h3>
+            <p>主人、电话、小区与宠物信息集中管理；手机号自动查重，护理、行为、皮肤注意事项一目了然。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v5H3z"/><path d="M5 9v11h14V9"/><path d="M10 13h4"/></svg></div>
+            <h3>经营报表与审计</h3>
+            <p>今日净收款、实收与退款实时汇总；关键操作全部留痕，可按操作人、对象和时间范围查询。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 界面 -->
+    <section id="screens" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>两端协同，各司其职</h2>
+          <p>前台在电脑上完成复杂操作，店员在手机上随时处理现场事务。</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="界面展示">
+          <button class="tab is-active" role="tab" aria-selected="true" data-target="panel-web" id="tab-web">门店电脑端</button>
+          <button class="tab" role="tab" aria-selected="false" data-target="panel-mobile" id="tab-mobile">店员手机端</button>
+        </div>
+
+        <div class="panel is-active" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
+          <div class="grid shots-web">
+            <figure class="shot-card">
+              <img src="assets/img/web-01-workbench.jpg" alt="今日工作台" loading="lazy" />
+              <figcaption><b>今日工作台</b>净收款、待确认、待收款、待履约一屏掌握</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/img/web-03-orders.jpg" alt="订单中心" loading="lazy" />
+              <figcaption><b>开单与订单</b>状态标签清晰，支持按条件筛选</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/img/web-02-customers.jpg" alt="客户与宠物" loading="lazy" />
+              <figcaption><b>客户与宠物</b>档案与宠物信息集中管理</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/img/web-04-stock.jpg" alt="进销存" loading="lazy" />
+              <figcaption><b>进销存</b>商品、规格与库存批次</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/img/web-06-audit.jpg" alt="审计日志" loading="lazy" />
+              <figcaption><b>审计日志</b>谁在什么时间做了什么，可追溯</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/img/web-08-order-print.jpg" alt="打印小票" loading="lazy" />
+              <figcaption><b>小票打印</b>明细、收款与确认信息齐全，可另存为 PDF</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile" hidden>
+          <div class="grid shots-mobile">
+            <figure class="shot-card phone">
+              <img src="assets/img/and-05-emu-workbench.jpg" alt="手机端工作台" loading="lazy" />
+              <figcaption><b>工作台</b>首页直达开单、客户与库存</figcaption>
+            </figure>
+            <figure class="shot-card phone">
+              <img src="assets/img/and-02-mobile-create.jpg" alt="手机端快速开单" loading="lazy" />
+              <figcaption><b>快速开单</b>服务与商品合并结算</figcaption>
+            </figure>
+            <figure class="shot-card phone">
+              <img src="assets/img/and-03-mobile-customers.jpg" alt="手机端客户" loading="lazy" />
+              <figcaption><b>客户与宠物</b>搜索即达，秒开不等待</figcaption>
+            </figure>
+            <figure class="shot-card phone">
+              <img src="assets/img/and-04-mobile-offline-draft.jpg" alt="离线草稿" loading="lazy" />
+              <figcaption><b>离线草稿</b>断网可先保存，联网自动同步</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 业务闭环 -->
+    <section id="flow" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>一笔单据的完整闭环</h2>
+          <p>每一步都有明确的规则和记录，避免口头约定和事后对不上账。</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-no">1</span><div><b>开单</b><p>选择宠主与宠物，添加服务和商品，系统自动计价并预留库存。</p></div></li>
+          <li><span class="step-no">2</span><div><b>发送确认</b><p>把确认链接发给宠主，宠主在手机上核对项目与金额后确认。</p></div></li>
+          <li><span class="step-no">3</span><div><b>收款</b><p>登记实收金额与方式；重复提交不会重复入账。</p></div></li>
+          <li><span class="step-no">4</span><div><b>履约</b><p>洗护工单推进到交货，商品同步出库；接宠时可拍照留档。</p></div></li>
+          <li><span class="step-no">5</span><div><b>售后</b><p>退款、退货验货、冲正都有独立流程，原记录完整保留。</p></div></li>
+          <li><span class="step-no">6</span><div><b>复盘</b><p>店主在报表与审计日志中查看经营数据和操作轨迹。</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 数据与安全 -->
+    <section id="trust" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>数据与安全</h2>
+          <p>账目和客户信息是门店的资产，系统在设计层面做了保护。</p>
+        </div>
+        <div class="grid cards cards-4">
+          <article class="card plain">
+            <h3>金额不出错</h3>
+            <p>所有金额以整数“分”存储，价格、库存、余额与权限统一由服务端计算。</p>
+          </article>
+          <article class="card plain">
+            <h3>防重复入账</h3>
+            <p>收款、退款等写操作带请求号，网络抖动时重试只会生效一次。</p>
+          </article>
+          <article class="card plain">
+            <h3>权限到人</h3>
+            <p>店员与店主权限不同，改价、收款、退款、查看报表等按岗位授权。</p>
+          </article>
+          <article class="card plain">
+            <h3>数据可恢复</h3>
+            <p>每日自动备份数据库、配置与附件，保留多份历史副本。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>需要专门的设备吗？</summary>
+            <p>不需要。电脑端用普通浏览器即可，手机端安装安卓 App；小票可使用普通打印机或热敏打印机。</p>
+          </details>
+          <details>
+            <summary>店里断网还能开单吗？</summary>
+            <p>可以。手机端会先把单据保存为离线草稿，网络恢复后自动同步；如果同步失败，会说明是网络问题还是业务校验问题。</p>
+          </details>
+          <details>
+            <summary>改价或改项目后，宠主看到的是哪一版？</summary>
+            <p>永远是最新版。每次修改都会生成新版本，旧版本的确认链接自动失效，不会出现“按旧价格确认”的情况。</p>
+          </details>
+          <details>
+            <summary>店员能看到什么？</summary>
+            <p>由店主按岗位授权。默认店员可以建档、开单和履约，报表与审计日志仅店主可见。</p>
+          </details>
+          <details>
+            <summary>支持多门店吗？</summary>
+            <p>支持同一账号在多个门店之间切换，各门店数据相互隔离。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="section cta">
+      <div class="container narrow cta-inner">
+        <h2>想先看看效果？</h2>
+        <p>我们可以提供一对一演示，按你的门店流程走一遍开单、收银与履约。</p>
+        <div class="cta-actions">
+          <a class="btn btn-light btn-lg" href="https://github.com/mxl2498/pet-shop-manager/issues/new" target="_blank" rel="noopener">在 GitHub 提交预约</a>
+        </div>
+        <p class="cta-note">产品目前处于内测阶段（当前版本 V0.1.11），部分高级功能仍在规划中。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">宠物店管家</span>
+        <span class="footer-desc">宠物门店的开单、收银与客户管理</span>
+      </div>
+      <nav class="footer-links">
+        <a href="#features">功能</a>
+        <a href="#screens">界面</a>
+        <a href="#flow">业务闭环</a>
+        <a href="#trust">数据与安全</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="footer-copy">© 2026 宠物店管家 · 页面图片为测试环境演示数据</div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
